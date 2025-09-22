@@ -1,0 +1,230 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "JetBrainsMono", monospace;
+  background-color: #EFF2B7;
+  color: #000000;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1920px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: relative;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link {
+  color: #353315;
+  font-size: 28px;
+  font-weight: 300;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #000000;
+}
+
+.nav-divider {
+  color: #353315;
+  font-size: 28px;
+}
+
+.login-btn {
+  background-color: #93D154;
+  color: #EFF2B7;
+  padding: 8px 25px;
+  border-radius: 30px;
+  font-size: 28px;
+  font-weight: 300;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  margin-left: auto;
+}
+
+.login-btn:hover {
+  background-color: #7fb846;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #353315;
+}
+
+.team-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.team-member {
+  background-color: #f0f3c4;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  width: 350px;
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+}
+
+.member-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-name {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.member-role {
+  font-size: 20px;
+  font-weight: 500;
+  color: #353315;
+  margin-bottom: 15px;
+}
+
+.member-description {
+  font-size: 16px;
+  font-weight: 400;
+  color: #2d2d2d;
+  line-height: 1.5;
+}
+
+.footer {
+  background-color: #CCE99F;
+  display: flex;
+  justify-content: space-around;
+  padding: 40px 20px;
+  margin-top: auto;
+}
+
+.footer-section {
+  text-align: center;
+}
+
+.footer-section h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #353315;
+  margin-bottom: 10px;
+}
+
+.footer-section p {
+  font-size: 27px;
+  font-weight: 400;
+  color: #353315;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.social-icon {
+  width: 39px;
+  height: 39px;
+  position: relative;
+}
+
+.social-icon::before {
+  content: '';
+  position: absolute;
+  width: 39px;
+  height: 39px;
+  background-color: #EFF2B7;
+  top: 8px;
+  left: 8px;
+}
+
+@media (max-width: 1200px) {
+  .team-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .nav-links {
+    position: static;
+    transform: none;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .page-title {
+    font-size: 36px;
+  }
+  
+  .team-member {
+    width: 100%;
+    max-width: 350px;
+  }
+  
+  .footer {
+    flex-direction: column;
+    gap: 30px;
+  }
+}

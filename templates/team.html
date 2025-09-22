@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/team.css') }}">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="nav-links">
+        <a href="{{ url_for('homepage') }}" class="nav-link">Home</a>
+        <span class="nav-divider">|</span>
+        <a href="{{ url_for('portfolio') }}" class="nav-link">My Portfolio</a>
+        <span class="nav-divider">|</span>
+        <a href="{{ url_for('about') }}" class="nav-link">About</a>
+      </div>
+      <a href="{{ url_for('login') }}" class="login-btn">Log In</a>
+    </nav>
+
+    <main class="main-content">
+      <h1 class="page-title">Our Team</h1>
+      
+      <div class="team-container">
+        <div class="team-member">
+          <div class="member-image">
+            <img src="{{ url_for('static', filename='img/Benjamin-50.jpg') }}" alt="Benjamin">
+          </div>
+          <h2 class="member-name">Benjamin</h2>
+          <p class="member-role">Ethical Hacker</p>
+          <p class="member-description">Benjamin is an ethical hacker with extensive experience in cybersecurity, penetration testing, and vulnerability assessment. He specializes in identifying security weaknesses and implementing robust defenses to protect critical systems and data.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-image">
+            <img src="{{ url_for('static', filename='img/Emmanuel-70.jpg') }}" alt="Emmanuel">
+          </div>
+          <h2 class="member-name">Emmanuel</h2>
+          <p class="member-role">Full Stack Web Developer</p>
+          <p class="member-description">Emmanuel is a Full Stack Web Developer proficient in both frontend and backend technologies. He creates comprehensive web solutions with expertise in modern frameworks, database management, and responsive design.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-image">
+            <img src="{{ url_for('static', filename='img/Rahim-80.jpg') }}" alt="Rahim">
+          </div>
+          <h2 class="member-name">Rahim</h2>
+          <p class="member-role">Full Stack Web Developer</p>
+          <p class="member-description">Rahim is a Full Stack Web Developer skilled in building end-to-end web applications. He excels at creating seamless user experiences while implementing efficient server-side logic and database architectures.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-section">
+        <h3>Phone</h3>
+        <p>+233598959999</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Email</h3>
+        <p>polikafa0@gmail.com</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Follow Us On</h3>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/poli11243/" target="_blank">
+            <img class="social-icon" src="{{ url_for('static', filename='img/image-20.png') }}" alt="Instagram">
+          </a>
+          <a href="https://twitter.com/@Polina386433" target="_blank">
+            <img class="social-icon" src="{{ url_for('static', filename='img/image-30.png') }}" alt="Twitter">
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

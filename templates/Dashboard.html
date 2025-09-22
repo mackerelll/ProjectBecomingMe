@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contacts.css') }}">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const addButtons = document.querySelectorAll(".add-btn");
+      const beingWorkedOnList = document.getElementById("being-worked-on");
+
+      addButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const service = button.getAttribute("data-service");
+
+          
+          if (beingWorkedOnList.children.length >= 3) {
+            alert("You can only have up to 3 services being worked on at once.");
+            return;
+          }
+
+          
+          let exists = false;
+          for (let i = 0; i < beingWorkedOnList.children.length; i++) {
+            if (beingWorkedOnList.children[i].textContent === service) {
+              exists = true;
+              break;
+            }
+          }
+          if (exists) {
+            alert("This service is already being worked on.");
+            return;
+          }
+
+        
+          const li = document.createElement("li");
+          li.textContent = service;
+          beingWorkedOnList.appendChild(li);
+        });
+      });
+
+      
+      function openContacts() {
+        const modal = document.getElementById('contactsModal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+      }
+      
+      
+      function closeContacts() {
+        const modal = document.getElementById('contactsModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = ''; // Re-enable scrolling
+      }
+      
+      
+      document.getElementById('closeContacts').addEventListener('click', closeContacts);
+      
+    
+      document.getElementById('contactsModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeContacts();
+        }
+      });
+
+      
+      const contactsLink = document.querySelector('a[href="{{ url_for("contacts") }}"]');
+      if (contactsLink) {
+        contactsLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          openContacts();
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="{{ url_for('services') }}">Services</a></li>
+      <li><a href="{{ url_for('homepage') }}">Home</a></li>
+      <li><a href="{{ url_for('contacts') }}">Contacts</a></li>
+      <li><a class="logout-btn" href="{{ url_for('logout') }}">Log Out</a></li>
+    </ul>
+  </nav>
+
+  
+  <h2 class="welcome">Welcome, {{ name }}</h2>
+  
+
+  <section class="services">
+    <h3>Available Services:</h3>
+    <div class="service-cards">
+      <!-- Custom Order Box -->
+      <div class="service-card">
+        <p>Custom Order</p>
+        <div class="price-info">To be discussed.</div>
+        <a href="{{ url_for('add_order', service='Custom Order') }}">
+          <button class="add-btn" data-service="Custom Order">Add</button>
+        </a>
+      </div>
+      
+      <div class="service-card">
+        <a href="{{ url_for('services') }}" class="service-link">2D Animation</a>
+        <div class="price-info">12$/h + additional fees apply</div>
+        <a href="{{ url_for('add_order', service='2D Animation') }}">
+          <button class="add-btn" data-service="2D Animation">Add</button>
+        </a>
+      </div>
+      <div class="service-card">
+        <a href="{{ url_for('services2') }}" class="service-link">Character Design</a>
+        <div class="price-info">11$/h + additional fees apply</div>
+        <a href="{{ url_for('add_order', service='Character Design') }}">
+          <button class="add-btn" data-service="Character Design">Add</button>
+        </a>
+      </div>
+      <div class="service-card">
+        <a href="{{ url_for('services3') }}" class="service-link">Motion Graphics</a>
+        <div class="price-info">8$/h + additional fees apply</div>
+        <a href="{{ url_for('add_order', service='Motion Graphics') }}">
+          <button class="add-btn" data-service="Motion Graphics">Add</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="orders">
+    <h3>Your Orders:</h3>
+    <div class="orders-container">
+      <div class="orders-box">
+        <h4>Being Worked On</h4>
+        <ul id="being-worked-on">
+          {% for order in being_worked %}
+          <li>{{ order.service_name }}</li>
+          {% else %}
+          <li>No orders</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="orders-box hidden-order-box">
+        <h4>Completed</h4>
+        <ul id="completed-orders">
+          {% for order in completed %}
+          <li>{{ order.service_name }}</li>
+          {% else %}
+          <li>No completed orders</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+  
+   <div class="contacts-modal" id="contactsModal">
+    <div class="contacts-content">
+      <div class="close-btn" id="closeContacts">
+        <div class="close-line line-1"></div>
+        <div class="close-line line-2"></div>
+      </div>
+      
+      <div class="contact-me-on">Contact me on</div>
+      
+      <div class="contact-buttons">
+        <a href="https://wa.me/+233598959999" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">WhatsApp</span>
+        </a>
+        
+        <a href="https://twitter.com/@Polina386433" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Twitter</span>
+        </a>
+        
+        <a href="https://www.instagram.com/poli11243/" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Instagram</span>
+        </a>
+        
+        <a href="https://github.com/mackerelll" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">GitHub</span>
+        </a>
+        <a href="mailto:polikafa0@gmail.com" class="contact-button">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Email</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Description - {{ service }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="{{ url_for('services') }}">Services</a></li>
+      <li><a href="{{ url_for('homepage') }}">Home</a></li>
+      <li><a href="{{ url_for('contacts') }}">Contacts</a></li>
+      <li><a class="logout-btn" href="{{ url_for('logout') }}">Log Out</a></li>
+    </ul>
+  </nav>
+
+  <div class="description-form-container">
+    <h2>Describe your {{ service }} order</h2>
+    <p>Please provide a brief description of what you need (max 300 words).</p>
+    
+    <form method="POST">
+      <textarea name="description" rows="8" maxlength="1500" placeholder="Describe your project here..." required></textarea>
+      <div class="word-count">Words: <span id="wordCount">0</span>/300</div>
+      <div class="form-buttons">
+        <button type="button" onclick="window.history.back()">Cancel</button>
+        <button type="submit">Submit Order</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const textarea = document.querySelector('textarea');
+    const wordCount = document.getElementById('wordCount');
+    
+    textarea.addEventListener('input', function() {
+      const text = this.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      wordCount.textContent = words;
+      
+      if (words > 300) {
+        wordCount.style.color = 'red';
+        this.value = text.split(/\s+/).slice(0, 300).join(' ');
+        wordCount.textContent = 300;
+      } else {
+        wordCount.style.color = 'black';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "web": {
+    "client_id": "flask-kc-id",
+    "client_secret": "Hf2wmAlPw3nsrx70QSCge9dV0GdQ46nN",
+    "issuer": "http://localhost:8080/realms/master",
+    "auth_uri": "http://localhost:8080/realms/master/protocol/openid-connect/auth",
+    "token_uri": "http://localhost:8080/realms/master/protocol/openid-connect/token",
+    "userinfo_uri": "http://localhost:8080/realms/master/protocol/openid-connect/userinfo",
+    "redirect_uris": ["http://localhost:5000/products"],
+    "post_logout_redirect_uris": ["http://localhost:5000/"]
+  }
+}

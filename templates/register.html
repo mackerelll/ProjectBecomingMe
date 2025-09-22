@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Register</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{category}}">{{message}}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="input-box">
+                <label>Name:</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="input-box">
+                <label>Email:</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="input-box">
+                <label>Phone Number:</label>
+                <input type="tel" name="phone" required>
+            </div>
+            <div class="input-box">
+                <label>Password:</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Register</button>
+            <p class="switch-form">Already have an account? 
+                <a href="{{ url_for('login') }}">Login here</a>.
+            </p>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polina - Animator & Digital Artist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contacts.css') }}">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="nav-links">
+        <a href="{{ url_for('team') }}" class="nav-link">Team</a>
+        <span class="nav-divider">|</span>
+        <a href="javascript:void(0);" onclick="openContacts()" class="nav-link">Contacts</a>
+        <span class="nav-divider">|</span>
+        <a href="{{ url_for('about') }}" class="nav-link">About</a>
+      </div>
+      <a href="{{ url_for('login') }}" class="login-btn">Log In</a>
+    </nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+        <div class="profile-section">
+          <img class="profile-image" src="{{ url_for('static', filename='img/image-10.png') }}" alt="Polina - Animator and Digital Artist">
+        </div>
+
+        <div class="intro-section">
+          <h1 class="greeting">Hello!</h1>
+          <div class="intro-text">
+            <p>I'm Polina, an animator and digital artist with a passion for bringing stories to life through engaging visuals. Whether it's 2D animation, concept art, or character design, I thrive on making visually engaging work.</p>
+            <p>Currently, I am open for commissions, job offers, as well as creative partnerships.</p>
+            <p>Check out my services, and message me so we can make something great together!</p>
+          </div>
+          
+          <div class="action-buttons">
+            <div class="circle-button">
+              <div class="circle circle-1">
+                <a href="{{ url_for('static', filename='pdf/Resuem.pdf') }}" class="action-btn" target="_blank">
+                  Resume
+                </a>
+              </div>
+            </div>
+            <div class="circle-button">
+              <div class="circle circle-2">
+                <a href="{{ url_for('portfolio') }}" class="action-btn">Portfolio</a>
+              </div>
+            </div>
+            <div class="circle-button">
+              <div class="circle circle-3">
+                <a href="{{ url_for('services') }}" class="action-btn">Services</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  
+    <footer class="footer">
+      <div class="footer-section">
+        <h3>Phone</h3>
+        <p>+233598959999</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Email</h3>
+        <p>polikafa0@gmail.com</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Follow Me On</h3>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/poli11243/" target="_blank">
+            <img class="social-icon" src="{{ url_for('static', filename='img/image-20.png') }}" alt="Facebook">
+          </a>
+          <a href="https://twitter.com/@Polina386433" target="_blank">
+            <img class="social-icon" src="{{ url_for('static', filename='img/image-30.png') }}" alt="Instagram">
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="contacts-modal" id="contactsModal">
+    <div class="contacts-content">
+      <div class="close-btn" id="closeContacts">
+        <div class="close-line line-1"></div>
+        <div class="close-line line-2"></div>
+      </div>
+      
+      <div class="contact-me-on">Contact me on</div>
+      
+      <div class="contact-buttons">
+        <a href="https://wa.me/+233598959999" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">WhatsApp</span>
+        </a>
+        
+        <a href="https://twitter.com/@Polina386433" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Twitter</span>
+        </a>
+        
+        <a href="https://www.instagram.com/poli11243/" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Instagram</span>
+        </a>
+        
+        <a href="https://github.com/mackerelll" class="contact-button" target="_blank">
+          <div class="button-rectangle"></div>
+          <span class="button-text">GitHub</span>
+        </a>
+        <a href="mailto:polikafa0@gmail.com" class="contact-button">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Email</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openContacts() {
+      const modal = document.getElementById('contactsModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+  
+    function closeContacts() {
+      const modal = document.getElementById('contactsModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    
+  
+    document.getElementById('closeContacts').addEventListener('click', closeContacts);
+    
+    document.getElementById('contactsModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeContacts();
+      }
+    });
+  </script>
+</body>
+</html>

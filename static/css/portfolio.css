@@ -1,0 +1,159 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "JetBrains Mono", monospace;
+  background: #e49c15;
+  color: #353315;
+}
+
+/* Layout container */
+.portfolio-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Project Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem 4rem;
+  padding: 4rem;
+  flex: 1;
+  align-content: center;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.project-image {
+  background: #d9d9d9;
+  width: 280px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.video-link:hover .project-image img {
+  transform: scale(1.05);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  transition: background 0.3s ease;
+  z-index: 2;
+}
+
+.play-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 20px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.video-link:hover .play-button {
+  background: rgba(228, 156, 21, 0.9);
+}
+
+.project-desc {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  max-width: 250px;
+  font-weight: bold;
+}
+
+.sidebar {
+  width: 250px;
+  background: #353315;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar nav {
+  width: 100%;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 2.5rem;
+  padding: 0;
+}
+
+.sidebar nav ul li {
+  text-align: center;
+  position: relative;
+}
+
+.sidebar nav ul li::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #f8a50c;
+  margin: 6px auto 0 auto;
+}
+
+.sidebar nav ul li a {
+  color: #f8a50c;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.sidebar nav ul li a:hover {
+  color: #ffd166;
+}
+
+.video-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.video-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}

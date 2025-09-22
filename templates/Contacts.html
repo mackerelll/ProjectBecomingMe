@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Popup</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contacts.css') }}">
+</head>
+<body>
+  <div class="contacts-modal" id="contactsModal">
+    <div class="contacts-content">
+      <div class="close-btn" id="closeContacts">
+        <div class="close-line line-1"></div>
+        <div class="close-line line-2"></div>
+      </div>
+      
+      <div class="contact-me-on">Contact me on</div>
+      
+      <div class="contact-buttons">
+        <a href="#" class="contact-button">
+          <div class="button-rectangle"></div>
+          <span class="button-text">WhatsApp</span>
+        </a>
+        
+        <a href="#" class="contact-button">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Twitter</span>
+        </a>
+        
+        <a href="#" class="contact-button">
+          <div class="button-rectangle"></div>
+          <span class="button-text">Instagram</span>
+        </a>
+        
+        <a href="#" class="contact-button">
+          <div class="button-rectangle"></div>
+          <span class="button-text">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openContacts() {
+      const modal = document.getElementById('contactsModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    
+    function closeContacts() {
+      const modal = document.getElementById('contactsModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    
+    document.getElementById('closeContacts').addEventListener('click', closeContacts);
+    
+    document.getElementById('contactsModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeContacts();
+      }
+    });
+    
+    window.openContacts = openContacts;
+    window.closeContacts = closeContacts;
+  </script>
+</body>
+</html>
